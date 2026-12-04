@@ -261,7 +261,7 @@ function loadScript(src){return new Promise((ok,no)=>{if(window.jspdf)return ok(
 function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim()}
 function hex(c,fb){const m=/#([0-9a-f]{6})/i.exec(c||'');return m?'#'+m[1]:fb}
 async function photoData(url,shape,bg){
-  const blob=await (await fetch(url)).blob();const bmp=await createImageBitmap(blob);
+  const big=url.replace('/medium.','/large.');const blob=await (await fetch(big+(big.includes('?')?'&':'?')+'pdf=1',{mode:'cors',cache:'no-store'})).blob();const bmp=await createImageBitmap(blob);
   const W=700,H=shape==='landscape'?525:700,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   if(shape==='circle'){x.beginPath();x.arc(W/2,H/2,W/2,0,Math.PI*2);x.clip()}
