@@ -149,7 +149,7 @@ footer{font-size:8pt;margin-top:8mm}
     <button id="go">Make guide</button>
   </form>
   <div class="presets">Try: <button type="button" class="ghost" data-t="Bombus" data-p="Iceland">Bumblebees of Iceland</button><button type="button" class="ghost" data-t="Lepidoptera" data-p="Vorarlberg">Moths and butterflies of Vorarlberg</button><button type="button" class="ghost" data-t="Fungi" data-p="Scotland">Fungi of Scotland</button></div>
-  <div class="edhead"><p class="edintro" id="edintro"></p><div class="chips" id="chips"></div></div>
+  <div class="edhead"><p class="edintro" id="edintro"></p><p class="edintro" id="edlinks" hidden></p><div class="chips" id="chips"></div></div>
 </header>
 <main class="band">
   <h2 id="title">Choose something to spot</h2>
@@ -352,6 +352,7 @@ function applyStyle(st){
   set('--soft',`color-mix(in srgb, ${st.ink} 62%, ${st.bg})`);set('--card','transparent');
   document.querySelector('header h1').textContent=ED.title;
   $('edintro').textContent=ED.intro||'';
+  if(ED.links&&ED.links.length){const L=$('edlinks');L.textContent=ED.linksLabel?ED.linksLabel+' ':'';ED.links.forEach((k,i)=>{if(i)L.append(i===ED.links.length-1?' and ':', ');const a=document.createElement('a');a.href=k.url;a.textContent=k.label;L.append(a)});L.append('.');L.hidden=false}
   const lg=$('edlogo');if(st.logo){lg.src=st.logo;lg.hidden=false}else lg.hidden=true;
   document.title=ED.title;
 }
