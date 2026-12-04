@@ -286,7 +286,7 @@ async function makeLeaflet(say){
   T(title,M,y,Math.min(30,(st.titleSize||64)/2.6),'bold',ink,{maxWidth:PW-2*M});
   y+=doc.getTextDimensions(doc.splitTextToSize(title,PW-2*M)).h+4;
   T($('title').textContent,M,y,15,'bold',acc);y+=7;
-  const intro=(ED&&ED.intro?ED.intro+' ':'')+'Tick a circle when you have seen one.';
+  const intro=(ED&&ED.intro?ED.intro.replace(/\s*Pick a group[^.]*\./,'')+' ':'')+'Tick a circle when you have seen one.';
   doc.setFont(fam,'normal');doc.setFontSize(9.5);doc.setTextColor(ink);const il=doc.splitTextToSize(intro,PW-2*M-40);doc.text(il,M,y);y+=il.length*4.4+6;
   doc.setDrawColor(ink);doc.setLineWidth(0.5);doc.line(M,y,PW-M,y);y+=6;
   let col=0;
