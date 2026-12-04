@@ -381,7 +381,11 @@ function openDesign(){
   <div><label for="d-layout">Layout</label><select id="d-layout"><option value="grid">Grid</option><option value="catalogue">Catalogue</option></select></div></div>
   <div><label for="d-cols">Grid size</label><select id="d-cols"><option value="3">Small photos</option><option value="2">Big photos</option></select></div>
   <div><label for="d-logo">Logo (PNG or SVG)</label><input type="file" id="d-logo" accept="image/png,image/svg+xml,image/jpeg"></div>
-  <button type="button" id="d-save">Download style file</button>
+  <div style="border-top:1px solid #ddd;padding-top:10px;display:grid;gap:8px"><h3>Publish to the live guide</h3>
+  <p>Puts this look on the edition's main link for everyone. Needs a GitHub key with access to this guide (ask Sam). The key is only kept in this tab.</p>
+  <div><label for="d-token">GitHub key</label><input type="password" id="d-token" autocomplete="off" placeholder="github_pat_…"></div>
+  <button type="button" id="d-pub">Publish</button><p id="d-pubmsg" aria-live="polite"></p></div>
+  <button type="button" class="ghost" id="d-save">Download style file</button>
   <button type="button" class="ghost" id="d-reset">Undo all changes</button>`;
   document.body.appendChild(d);
   const orig=JSON.stringify(ED);
@@ -395,6 +399,20 @@ function openDesign(){
   });
   $('d-logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{st.logo=r.result;applyStyle(st)};r.readAsDataURL(f)});
   $('d-save').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(ED,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ED.slug+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+  $('d-pub').addEventListener('click',async()=>{
+    const tok=$('d-token').value.trim(),msg=$('d-pubmsg');if(!tok){msg.textContent='Paste a GitHub key first.';return}
+    const url='https://api.github.com/repos/samtreesandbushes/spotters-guide/contents/editions/'+ED.slug+'.json';
+    const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+    msg.textContent='Publishing…';
+    try{
+      const cur=await fetch(url,{headers:h,cache:'no-store'});if(!cur.ok)throw new Error(cur.status===401?'that key was not accepted':cur.status===404?'that key cannot see this guide':'GitHub said '+cur.status);
+      const sha=(await cur.json()).sha;
+      const body=JSON.stringify(ED,null,2)+'\n';const b64=btoa(unescape(encodeURIComponent(body)));
+      const put=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'Restyle '+ED.name+' from the design panel',content:b64,sha})});
+      if(!put.ok)throw new Error(put.status===403?'that key cannot change this guide':'GitHub said '+put.status);
+      msg.textContent='Published. The main link shows it within a minute or two.';
+    }catch(e){msg.textContent='Not published: '+e.message+'.'}
+  });
   $('d-reset').addEventListener('click',()=>{const o=JSON.parse(orig);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o.style);ED.title=o.title;ED.intro=o.intro;ED.style=st;fill();applyStyle(st)});
 }
 }

@@ -17,7 +17,7 @@ Each edition is a guide for one place, styled for it, with buttons for groups of
 - [Biosphere Reserve Großes Walsertal](https://samtreesandbushes.github.io/spotters-guide/grosses-walsertal/), Vorarlberg
 - [Arctic Hideaway](https://samtreesandbushes.github.io/spotters-guide/arctic-hideaway/), Fleinvær (Norway)
 
-Each one is a file in `editions/`: the place (an iNaturalist place, or an area around a point), its groups, and its look. Add `?design=1` to an edition's address to open the design panel: typeface, title size, colours, photo shape, layout and logo change live, and **Download style file** saves a new version of that file to put back in `editions/`.
+Each one is a file in `editions/`: the place (an iNaturalist place, or an area around a point), its groups, and its look. Add `?design=1` to an edition's address to open the design panel: typeface, title size, colours, photo shape, layout and logo change live, and **Publish** puts the new look straight onto the edition's main link (it needs a fine-grained GitHub key with Contents read and write access to this repository). **Download style file** saves it as a file instead.
 
 ## How it works
 
