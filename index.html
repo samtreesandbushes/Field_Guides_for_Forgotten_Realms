@@ -85,7 +85,27 @@ body.cat input,body.cat button{border-radius:0;font-family:inherit}
 @media(max-width:700px){body.cat .plate{grid-template-columns:48px minmax(0,1fr)}body.cat .strip{grid-column:1/-1;height:140px}body.cat .idx{font-size:30px}}
 .idx{display:none}
 .looks{margin-top:8px}.looks a{color:inherit;margin-right:10px}.looks a[aria-current]{font-weight:700}
-@media print{form,.presets,.dots,footer{display:none}.grid{grid-template-columns:repeat(3,1fr)}.plate{break-inside:avoid}}
+#pdf{margin:0 0 18px}.printonly{display:none}
+@page{size:A4;margin:12mm}
+@media print{
+body{background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header .sub,form,.presets,.dots,#pdf,.noprint{display:none!important}
+.band{padding:0!important;max-width:none}
+header h1{font-size:11pt!important;letter-spacing:0!important;margin:0 0 4mm!important}
+#title{font-size:24pt!important;margin:0 0 2mm!important;border:0!important;padding:0!important}
+.status{font-size:9pt;margin:0 0 6mm}
+.printonly{display:block;font-size:8pt;color:#555}
+.grid{grid-template-columns:repeat(3,1fr)!important;gap:6mm 5mm!important}
+.plate{break-inside:avoid;page-break-inside:avoid}
+.strip{overflow:hidden!important;aspect-ratio:1!important;height:auto!important}
+.strip figure{display:none}.strip figure.cur{display:block}
+body.cat .plate{grid-template-columns:12mm 45mm 1fr!important;padding:3mm 0!important}
+body.cat .strip{aspect-ratio:auto!important;height:40mm!important}
+body.cat .strip figure{display:block}
+.common{font-size:11pt!important}.sci{font-size:9pt!important}.num{font-size:8pt!important}
+.credit{font-size:7pt!important;margin-top:1mm}
+footer{font-size:8pt;margin-top:8mm}
+}
 </style>
 </head>
 <body>
@@ -102,8 +122,10 @@ body.cat input,body.cat button{border-radius:0;font-family:inherit}
 <main class="band">
   <h2 id="title">Choose something to spot</h2>
   <p class="status" id="status">Type in both boxes and choose from the suggestions, or try one of the examples.</p>
+  <button type="button" class="ghost" id="pdf" hidden>Save as PDF</button>
+  <p class="printonly" id="printed"></p>
   <div class="grid" id="grid"></div>
-  <footer>Data and photos from <a href="https://www.inaturalist.org">iNaturalist</a>; each photo is credited to its photographer under its own licence. Click the left or right half of a photo to step through it.</footer>
+  <footer>Data and photos from <a href="https://www.inaturalist.org">iNaturalist</a>; each photo is credited to its photographer under its own licence. <span class="noprint">Click the left or right half of a photo to step through it.</span></footer>
 </main>
 <script>
 {
@@ -151,7 +173,8 @@ function wire(el,photos){
   strip.addEventListener('click',e=>{const r=strip.getBoundingClientRect();go(idx()+(e.clientX-r.left<r.width/2?-1:1))});
   strip.addEventListener('mousemove',e=>{const r=strip.getBoundingClientRect(),left=e.clientX-r.left<r.width/2;strip.classList.toggle('l',left);strip.classList.toggle('r',!left)});
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(idx()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(idx()+1);e.preventDefault()}});
-  strip.addEventListener('scroll',()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',j===i));if(photos[i])credit.textContent=photos[i].credit},{passive:true});
+  const figsEl=[...strip.querySelectorAll('figure')];if(figsEl[0])figsEl[0].classList.add('cur');
+  strip.addEventListener('scroll',()=>{const i=idx();figsEl.forEach((f,j)=>f.classList.toggle('cur',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));if(photos[i])credit.textContent=photos[i].credit},{passive:true});
   dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
 }
 
@@ -181,6 +204,8 @@ async function makeGuide(){
     if(me!==run)return;
     if(!d.results.length){$('status').textContent='No species recorded there yet. Try a bigger place or group.';return}
     $('status').textContent=`The ${d.results.length} species with the most records, out of ${d.total_results.toLocaleString()} recorded there.`;
+    $('pdf').hidden=false;
+    $('printed').textContent=`Made ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} from iNaturalist records: ${location.href.split('?')[0]}`;
     for(const sp of d.results){
       const photos=await photosFor(sp.taxon.id,sel.place.id).catch(()=>[]);
       if(me!==run)return;
@@ -190,7 +215,14 @@ async function makeGuide(){
   }catch(e){if(me===run)$('status').textContent='Could not reach iNaturalist. Check your connection and try again.'}
 }
 
-$('f').addEventListener('submit',e=>{e.preventDefault();makeGuide()});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('pdf').hidden=true;makeGuide()});
+$('pdf').addEventListener('click',async()=>{
+  const b=$('pdf'),old=b.textContent;b.textContent='Loading photos…';
+  const imgs=[...document.querySelectorAll('.strip img')];
+  imgs.forEach(i=>i.loading='eager');
+  await Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,8000)})));
+  b.textContent=old;window.print();
+});
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',async()=>{
   try{sel.taxon=await firstMatch('taxon',b.dataset.t);sel.place=await firstMatch('place',b.dataset.p);$('taxonQ').value=sel.taxon.name;$('placeQ').value=sel.place.name;makeGuide()}
   catch(e){$('status').textContent='Could not reach iNaturalist. Check your connection and try again.'}

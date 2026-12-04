@@ -4,6 +4,8 @@ Pick a group of living things and a place, and this page makes a spotter's guide
 
 **Open it:** [samtreesandbushes.github.io/spotters-guide](https://samtreesandbushes.github.io/spotters-guide/). It opens on the flies of Rote Wand, Zug (Austria), from the Rote Wand residency.
 
+**Save as PDF** prints the guide as A4 pages: three species across, with each photo's credit (choose "Save as PDF" in the print dialog). The photo showing in each strip is the one that's printed, so step through first to pick.
+
 A guide can be shared as a link: the group and place are saved in the address, for example `#taxon=47822&place=238339`.
 
 ## How it works
