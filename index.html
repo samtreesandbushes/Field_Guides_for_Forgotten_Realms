@@ -140,7 +140,7 @@ function plate(sp,photos,n){
   const t=sp.taxon,id='p'+t.id;
   const figs=photos.length?photos.map(p=>`<figure><img src="${esc(p.url)}" alt="${esc(t.preferred_common_name||t.name)}" loading="lazy"></figure>`).join(''):`<figure class="empty">No openly licensed photos found</figure>`;
   const dots=photos.length>1?`<div class="dots">${photos.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" data-i="${i}" class="${i?'':'on'}"></button>`).join('')}</div>`:'';
-  return `<article class="plate" id="${id}"><span class="idx">${String(n).padStart(2,"0")}</span><div class="strip" tabindex="0" aria-label="Photos of ${esc(t.name)}">${figs}</div><div class="meta"><span class="num">${sp.count.toLocaleString()} records here</span><a class="common" href="https://www.inaturalist.org/taxa/${t.id}">${esc(t.preferred_common_name||t.name)}</a>${t.preferred_common_name?`<span class="sci">${esc(t.name)}</span>`:''}${dots}<div class="credit">${photos[0]?esc(photos[0].credit):''}</div></div></article>`;
+  return `<article class="plate" id="${id}"><span class="idx">${String(n).padStart(2,"0")}</span><div class="strip" tabindex="0" aria-label="Photos of ${esc(t.name)}">${figs}</div><div class="meta"><span class="num">${sp.count.toLocaleString()} ${sp.count===1?"record":"records"} here</span><a class="common" href="https://www.inaturalist.org/taxa/${t.id}">${esc(t.preferred_common_name||t.name)}</a>${t.preferred_common_name?`<span class="sci">${esc(t.name)}</span>`:''}${dots}<div class="credit">${photos[0]?esc(photos[0].credit):''}</div></div></article>`;
 }
 
 function wire(el,photos){
