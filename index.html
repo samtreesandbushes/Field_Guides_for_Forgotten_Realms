@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generative Spotter's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a pocket field guide you generate
+   IDEA a printed spotter's guide: plates of species, each with a small strip of photos
+   PICTURE the grid of species plates itself, each a click-through carousel
+   COLOUR paper white, ink near-black, one field green, carmine for counts
+   TYPE Literata (guide-book serif) + Inter for controls
+   LAYOUT title and search bar across the top; plates in a responsive grid below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111412);--ink:light-dark(#141714,#e9ece8);--soft:light-dark(#5d655e,#a2aba3);--line:light-dark(#d9ddd8,#2b302c);--green:light-dark(#1e6b3a,#7fcf98);--card:light-dark(#f4f6f2,#181c19);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,48px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.field{position:relative}
+input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--green);outline-offset:1px}
+button{font:600 16px Inter,sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--green);background:var(--green);color:var(--bg);cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--green)}
+.suggest{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0/.12);max-height:280px;overflow:auto}
+.suggest li{padding:8px 10px;border-radius:6px;cursor:pointer}
+.suggest li:hover,.suggest li.on{background:var(--card)}
+.suggest small{color:var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px;color:var(--soft);align-items:center}
+.presets button{font-size:14px;padding:4px 12px;min-height:32px}
+h2{font:600 clamp(26px,3.4vw,36px)/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:8px 0 4px}
+.status{color:var(--soft);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.plate{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:var(--line)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip.l{cursor:w-resize}.strip.r{cursor:e-resize}
+.empty{display:grid;place-items:center;color:var(--soft);font-size:14px;padding:16px;text-align:center}
+.meta{padding:12px 14px 14px;display:grid;gap:2px}
+.num{color:var(--red);font:600 13px Inter,sans-serif}
+.common{font:600 19px/1.2 Literata,Georgia,serif}
+.sci{font:italic 15px Literata,Georgia,serif;color:var(--soft)}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots button{width:9px;height:9px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--line)}
+.dots button.on{background:var(--green)}
+.credit{font-size:13px;color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+.credit a,.meta a{color:inherit}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+/* Look B: Swiss grid. Helvetica, white, black, one red. */
+body.swiss{--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#555,#9a9a9a);--line:light-dark(#000,#f2f2f2);--green:#e30613;--card:transparent;--red:#e30613;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.swiss h1,body.swiss h2,body.swiss .common,body.swiss .sci{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.swiss h1{font-weight:700;font-size:clamp(40px,7vw,88px);letter-spacing:-.04em;line-height:.95}
+body.swiss h2{font-weight:700;letter-spacing:-.03em;border-top:2px solid var(--ink);padding-top:10px}
+body.swiss .plate{border-radius:0;border-top:2px solid var(--ink)}
+body.swiss .strip{aspect-ratio:1}
+body.swiss .meta{padding:8px 0 0}
+body.swiss .common{font-weight:700;font-size:18px;text-decoration:none}
+body.swiss .sci{font-style:normal;font-size:14px}
+body.swiss .num{font-size:12px}
+body.swiss input,body.swiss button{border-radius:0;font-family:inherit}
+body.swiss .grid{gap:28px 16px}
+/* Look C: Catalogue. Numbered rows, three photos visible at once. */
+body.cat{--bg:light-dark(#f4f2ec,#141413);--ink:light-dark(#151515,#eee);--soft:light-dark(#666,#999);--line:light-dark(#d6d2c8,#333);--green:#151515;--card:transparent;--red:light-dark(#151515,#eee);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.cat h1,body.cat h2,body.cat .common,body.cat .sci{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.cat h1{font-weight:400;font-size:clamp(34px,5vw,60px);letter-spacing:-.03em}
+body.cat h2{font-weight:400;letter-spacing:-.02em}
+body.cat .grid{grid-template-columns:minmax(0,1fr);gap:0}
+body.cat .plate{display:grid;grid-template-columns:72px minmax(0,240px) minmax(0,1fr);gap:16px;border-top:1px solid var(--ink);border-radius:0;padding:14px 0}
+body.cat .idx{display:block;font-size:44px;line-height:1;letter-spacing:-.04em}
+body.cat .meta{order:2;padding:0}
+body.cat .strip{order:3;aspect-ratio:auto;height:180px;background:transparent;gap:6px}
+body.cat .strip figure{flex:0 0 calc((100% - 12px)/3)}
+body.cat .common{font-weight:700;font-size:18px;text-decoration:none}
+body.cat .sci{font-style:italic;font-size:14px}
+body.cat .num{color:var(--soft);font-weight:400}
+body.cat input,body.cat button{border-radius:0;font-family:inherit}
+@media(max-width:700px){body.cat .plate{grid-template-columns:48px minmax(0,1fr)}body.cat .strip{grid-column:1/-1;height:140px}body.cat .idx{font-size:30px}}
+.idx{display:none}
+.looks{margin-top:8px}.looks a{color:inherit;margin-right:10px}.looks a[aria-current]{font-weight:700}
+@media print{form,.presets,.dots,footer{display:none}.grid{grid-template-columns:repeat(3,1fr)}.plate{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Generative Spotter's Guide</h1>
+  <p class="sub">Pick a group of living things and a place. The guide shows the species most often recorded there on iNaturalist, with photos people have shared under open licences.</p>
+  <form id="f" autocomplete="off">
+    <div class="field"><label for="taxonQ">What to spot</label><input id="taxonQ" placeholder="e.g. bumblebees, Lepidoptera, fungi"><ul class="suggest" id="taxonS" hidden></ul></div>
+    <div class="field"><label for="placeQ">Where</label><input id="placeQ" placeholder="e.g. Iceland, Lombardy, Vienna"><ul class="suggest" id="placeS" hidden></ul></div>
+    <button id="go">Make guide</button>
+  </form>
+  <div class="presets">Try: <button type="button" class="ghost" data-t="Bombus" data-p="Iceland">Bumblebees of Iceland</button><button type="button" class="ghost" data-t="Lepidoptera" data-p="Vorarlberg">Moths and butterflies of Vorarlberg</button><button type="button" class="ghost" data-t="Fungi" data-p="Scotland">Fungi of Scotland</button></div>
+</header>
+<main class="band">
+  <h2 id="title">Choose something to spot</h2>
+  <p class="status" id="status">Type in both boxes and choose from the suggestions, or try one of the examples.</p>
+  <div class="grid" id="grid"></div>
+  <footer>Data and photos from <a href="https://www.inaturalist.org">iNaturalist</a>; each photo is credited to its photographer under its own licence. Click the left or right half of a photo to step through it.<div class="looks" id="looks">Look: <a href="?look=field">Field guide</a><a href="?look=swiss">Swiss</a><a href="?look=cat">Catalogue</a></div></footer>
+</main>
+<script>
+{
+const API='https://api.inaturalist.org/v1/';
+const LIC='cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa,cc-by-nd,cc-by-nc-nd';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const sel={taxon:null,place:null};
+const get=async(path)=>{const r=await fetch(API+path);if(!r.ok)throw new Error(r.status);return r.json()};
+
+function setupSearch(kind,input,list){
+  let t,items=[],on=-1;
+  const show=()=>{list.innerHTML=items.map((x,i)=>`<li data-i="${i}" class="${i===on?'on':''}">${esc(x.label)} <small>${esc(x.note)}</small></li>`).join('');list.hidden=!items.length};
+  const pick=i=>{const x=items[i];if(!x)return;sel[kind]={id:x.id,name:x.name};input.value=x.label;items=[];show()};
+  input.addEventListener('input',()=>{sel[kind]=null;clearTimeout(t);const q=input.value.trim();if(q.length<2){items=[];show();return}
+    t=setTimeout(async()=>{try{
+      if(kind==='taxon'){const d=await get('taxa/autocomplete?per_page=8&q='+encodeURIComponent(q));items=d.results.map(x=>({id:x.id,name:x.preferred_common_name?`${x.preferred_common_name}`:x.name,label:x.preferred_common_name||x.name,note:`${x.rank} ${x.name}`}))}
+      else{const d=await get('places/autocomplete?per_page=8&q='+encodeURIComponent(q));items=d.results.map(x=>({id:x.id,name:x.display_name,label:x.display_name,note:''}))}
+      on=-1;show()}catch(e){items=[];show()}},250)});
+  input.addEventListener('keydown',e=>{if(list.hidden)return;if(e.key==='ArrowDown'){on=Math.min(on+1,items.length-1);show();e.preventDefault()}else if(e.key==='ArrowUp'){on=Math.max(on-1,0);show();e.preventDefault()}else if(e.key==='Enter'&&on>=0){pick(on);e.preventDefault()}else if(e.key==='Escape'){items=[];show()}});
+  list.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(+li.dataset.i)}});
+  input.addEventListener('blur',()=>setTimeout(()=>{items=[];show()},150));
+}
+setupSearch('taxon',$('taxonQ'),$('taxonS'));
+setupSearch('place',$('placeQ'),$('placeS'));
+
+async function firstMatch(kind,q){
+  const d=await get((kind==='taxon'?'taxa':'places')+'/autocomplete?per_page=1&q='+encodeURIComponent(q));
+  const x=d.results[0];if(!x)throw new Error('No match for '+q);
+  return kind==='taxon'?{id:x.id,name:x.preferred_common_name||x.name}:{id:x.id,name:x.display_name};
+}
+
+function plate(sp,photos,n){
+  const t=sp.taxon,id='p'+t.id;
+  const figs=photos.length?photos.map(p=>`<figure><img src="${esc(p.url)}" alt="${esc(t.preferred_common_name||t.name)}" loading="lazy"></figure>`).join(''):`<figure class="empty">No openly licensed photos found</figure>`;
+  const dots=photos.length>1?`<div class="dots">${photos.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" data-i="${i}" class="${i?'':'on'}"></button>`).join('')}</div>`:'';
+  return `<article class="plate" id="${id}"><span class="idx">${String(n).padStart(2,"0")}</span><div class="strip" tabindex="0" aria-label="Photos of ${esc(t.name)}">${figs}</div><div class="meta"><span class="num">${sp.count.toLocaleString()} records here</span><a class="common" href="https://www.inaturalist.org/taxa/${t.id}">${esc(t.preferred_common_name||t.name)}</a>${t.preferred_common_name?`<span class="sci">${esc(t.name)}</span>`:''}${dots}<div class="credit">${photos[0]?esc(photos[0].credit):''}</div></div></article>`;
+}
+
+function wire(el,photos){
+  const strip=el.querySelector('.strip'),dots=[...el.querySelectorAll('.dots button')],credit=el.querySelector('.credit');
+  const fw=()=>{const f=strip.firstElementChild;return f?f.getBoundingClientRect().width+parseFloat(getComputedStyle(strip).columnGap||0):strip.clientWidth};
+  const idx=()=>Math.round(strip.scrollLeft/fw());
+  const go=i=>{const n=photos.length;if(!n)return;i=(i+n)%n;strip.scrollTo({left:i*fw(),behavior:'smooth'})};
+  strip.addEventListener('click',e=>{const r=strip.getBoundingClientRect();go(idx()+(e.clientX-r.left<r.width/2?-1:1))});
+  strip.addEventListener('mousemove',e=>{const r=strip.getBoundingClientRect(),left=e.clientX-r.left<r.width/2;strip.classList.toggle('l',left);strip.classList.toggle('r',!left)});
+  strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(idx()-1);e.preventDefault()}if(e.key==='ArrowRight'){go(idx()+1);e.preventDefault()}});
+  strip.addEventListener('scroll',()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',j===i));if(photos[i])credit.textContent=photos[i].credit},{passive:true});
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+}
+
+async function photosFor(taxonId,placeId){
+  const q=`observations?taxon_id=${taxonId}&photo_license=${LIC}&quality_grade=research&order_by=votes&per_page=8`;
+  let d=await get(q+`&place_id=${placeId}`);
+  if(d.results.length<3){const more=await get(q);d.results=d.results.concat(more.results)}
+  const out=[],seen=new Set();
+  for(const o of d.results)for(const p of o.photos||[]){
+    if(!p.license_code||seen.has(p.id))continue;seen.add(p.id);
+    out.push({url:p.url.replace('/square.','/medium.'),credit:p.attribution||'',obs:o.id});
+    if(out.length>=6)return out;
+  }
+  return out;
+}
+
+let run=0;
+async function makeGuide(){
+  const me=++run,grid=$('grid');
+  if(!sel.taxon||!sel.place){$('status').textContent='Choose a suggestion in both boxes first.';return}
+  $('title').textContent=`${sel.taxon.name} of ${sel.place.name}`;
+  $('status').textContent='Looking up the most recorded species…';grid.innerHTML='';
+  try{location.hash=`taxon=${sel.taxon.id}&place=${sel.place.id}`}catch(e){}
+  document.querySelectorAll('#looks a').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+location.hash});
+  try{
+    const d=await get(`observations/species_counts?place_id=${sel.place.id}&taxon_id=${sel.taxon.id}&verifiable=true&rank=species&per_page=12`);
+    if(me!==run)return;
+    if(!d.results.length){$('status').textContent='No species recorded there yet. Try a bigger place or group.';return}
+    $('status').textContent=`The ${d.results.length} species with the most records, out of ${d.total_results.toLocaleString()} recorded there.`;
+    for(const sp of d.results){
+      const photos=await photosFor(sp.taxon.id,sel.place.id).catch(()=>[]);
+      if(me!==run)return;
+      grid.insertAdjacentHTML('beforeend',plate(sp,photos,grid.children.length+1));
+      wire(grid.lastElementChild,photos);
+    }
+  }catch(e){if(me===run)$('status').textContent='Could not reach iNaturalist. Check your connection and try again.'}
+}
+
+$('f').addEventListener('submit',e=>{e.preventDefault();makeGuide()});
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',async()=>{
+  try{sel.taxon=await firstMatch('taxon',b.dataset.t);sel.place=await firstMatch('place',b.dataset.p);$('taxonQ').value=sel.taxon.name;$('placeQ').value=sel.place.name;makeGuide()}
+  catch(e){$('status').textContent='Could not reach iNaturalist. Check your connection and try again.'}
+}));
+
+const look=(new URLSearchParams(location.search).get('look')||'field');
+if(look==='swiss'||look==='cat')document.body.classList.add(look);
+document.querySelectorAll('#looks a').forEach(a=>{if(a.getAttribute('href')==='?look='+look)a.setAttribute('aria-current','true');a.href=a.getAttribute('href')+location.hash});
+(async()=>{
+  const m=location.hash.match(/taxon=(\d+)&place=(\d+)/)||[null,'47822','238339'];
+  try{const [t,p]=await Promise.all([get('taxa/'+m[1]),get('places/'+m[2])]);
+    const tx=t.results[0],pl=p.results[0];sel.taxon={id:tx.id,name:tx.preferred_common_name||tx.name};sel.place={id:pl.id,name:pl.display_name};
+    $('taxonQ').value=sel.taxon.name;$('placeQ').value=sel.place.name;makeGuide()}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
