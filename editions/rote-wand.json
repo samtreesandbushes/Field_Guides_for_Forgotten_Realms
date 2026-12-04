@@ -2,6 +2,13 @@
   "name": "Rote Wand",
   "title": "Spotter's Guide: Rote Wand",
   "intro": "The living things most often recorded around Rote Wand, Zug, on iNaturalist. Pick a group to make a new guide.",
+  "linksLabel": "Made during",
+  "links": [
+    {
+      "label": "Rote Wand Artsummer 2026",
+      "url": "https://www.rotewand.com/en/friends-and-fools/home/artsummer-2026/"
+    }
+  ],
   "where": {
     "label": "Rote Wand, Zug",
     "query": "place_id=238339"
