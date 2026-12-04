@@ -1,0 +1,55 @@
+{
+  "name": "St. Gerold",
+  "title": "Spotter's Guide: St. Gerold",
+  "intro": "Plants and animals recorded on iNaturalist within about 2.5 km of St. Gerold, in the UNESCO Biosphere Reserve Großes Walsertal.",
+  "where": {
+    "label": "St. Gerold",
+    "query": "lat=47.2265&lng=9.8170&radius=2.5"
+  },
+  "groups": [
+    {
+      "label": "Insects",
+      "taxon": 47158
+    },
+    {
+      "label": "Plants",
+      "taxon": 47126
+    },
+    {
+      "label": "Butterflies and moths",
+      "taxon": 47157
+    },
+    {
+      "label": "Flies",
+      "taxon": 47822
+    },
+    {
+      "label": "Bees",
+      "taxon": 630955
+    },
+    {
+      "label": "Fungi",
+      "taxon": 47170
+    },
+    {
+      "label": "Birds",
+      "taxon": 3
+    },
+    {
+      "label": "Everything",
+      "taxon": null
+    }
+  ],
+  "defaultTaxon": 47126,
+  "style": {
+    "font": "EB Garamond",
+    "titleSize": 72,
+    "bg": "#efeae0",
+    "ink": "#2a2520",
+    "accent": "#9a5b22",
+    "photo": "landscape",
+    "layout": "grid",
+    "columns": 3
+  },
+  "slug": "st-gerold"
+}

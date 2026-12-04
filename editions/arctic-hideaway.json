@@ -1,0 +1,55 @@
+{
+  "name": "Arctic Hideaway",
+  "title": "Spotter's Guide: Arctic Hideaway",
+  "intro": "Life recorded on iNaturalist within about 3 km of the Arctic Hideaway on Fleinvær, Gildeskål, northern Norway.",
+  "where": {
+    "label": "Fleinvær",
+    "query": "lat=67.1612&lng=13.7670&radius=3"
+  },
+  "groups": [
+    {
+      "label": "Everything",
+      "taxon": null
+    },
+    {
+      "label": "Insects",
+      "taxon": 47158
+    },
+    {
+      "label": "Flies",
+      "taxon": 47822
+    },
+    {
+      "label": "Plants",
+      "taxon": 47126
+    },
+    {
+      "label": "Kelps and wracks",
+      "taxon": 48220
+    },
+    {
+      "label": "Molluscs",
+      "taxon": 47115
+    },
+    {
+      "label": "Birds",
+      "taxon": 3
+    },
+    {
+      "label": "Fungi",
+      "taxon": 47170
+    }
+  ],
+  "defaultTaxon": null,
+  "style": {
+    "font": "Archivo",
+    "titleSize": 72,
+    "bg": "#e8eef1",
+    "ink": "#0c1b29",
+    "accent": "#2b5f7a",
+    "photo": "square",
+    "layout": "grid",
+    "columns": 3
+  },
+  "slug": "arctic-hideaway"
+}

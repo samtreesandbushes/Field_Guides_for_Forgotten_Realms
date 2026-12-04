@@ -1,0 +1,63 @@
+{
+  "name": "Großes Walsertal",
+  "title": "Spotter's Guide: Biosphere Reserve Großes Walsertal",
+  "intro": "The species most often recorded on iNaturalist across the UNESCO Biosphere Reserve Großes Walsertal, Vorarlberg. The area is drawn as a box around the valley, so it is approximate at the edges.",
+  "where": {
+    "label": "the Großes Walsertal",
+    "query": "nelat=47.300&nelng=10.035&swlat=47.195&swlng=9.770"
+  },
+  "groups": [
+    {
+      "label": "Butterflies and moths",
+      "taxon": 47157
+    },
+    {
+      "label": "Insects",
+      "taxon": 47158
+    },
+    {
+      "label": "Bees",
+      "taxon": 630955
+    },
+    {
+      "label": "Flies",
+      "taxon": 47822
+    },
+    {
+      "label": "Beetles",
+      "taxon": 47208
+    },
+    {
+      "label": "Plants",
+      "taxon": 47126
+    },
+    {
+      "label": "Fungi",
+      "taxon": 47170
+    },
+    {
+      "label": "Birds",
+      "taxon": 3
+    },
+    {
+      "label": "Molluscs",
+      "taxon": 47115
+    },
+    {
+      "label": "Everything",
+      "taxon": null
+    }
+  ],
+  "defaultTaxon": 47157,
+  "style": {
+    "font": "Libre Franklin",
+    "titleSize": 64,
+    "bg": "#f3f6ef",
+    "ink": "#15301d",
+    "accent": "#2f7d3b",
+    "photo": "square",
+    "layout": "catalogue",
+    "columns": 3
+  },
+  "slug": "grosses-walsertal"
+}

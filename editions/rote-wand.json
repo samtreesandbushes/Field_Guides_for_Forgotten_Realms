@@ -1,0 +1,59 @@
+{
+  "name": "Rote Wand",
+  "title": "Spotter's Guide: Rote Wand",
+  "intro": "The living things most often recorded around Rote Wand, Zug, on iNaturalist. Pick a group to make a new guide.",
+  "where": {
+    "label": "Rote Wand, Zug",
+    "query": "place_id=238339"
+  },
+  "groups": [
+    {
+      "label": "Flies",
+      "taxon": 47822
+    },
+    {
+      "label": "Insects",
+      "taxon": 47158
+    },
+    {
+      "label": "Butterflies and moths",
+      "taxon": 47157
+    },
+    {
+      "label": "Bees",
+      "taxon": 630955
+    },
+    {
+      "label": "Beetles",
+      "taxon": 47208
+    },
+    {
+      "label": "Plants",
+      "taxon": 47126
+    },
+    {
+      "label": "Fungi",
+      "taxon": 47170
+    },
+    {
+      "label": "Birds",
+      "taxon": 3
+    },
+    {
+      "label": "Everything",
+      "taxon": null
+    }
+  ],
+  "defaultTaxon": 47822,
+  "style": {
+    "font": "Helvetica Neue",
+    "titleSize": 88,
+    "bg": "#ffffff",
+    "ink": "#111111",
+    "accent": "#e2001a",
+    "photo": "circle",
+    "layout": "grid",
+    "columns": 3
+  },
+  "slug": "rote-wand"
+}
