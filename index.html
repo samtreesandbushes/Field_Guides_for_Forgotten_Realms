@@ -103,7 +103,7 @@ body.cat input,body.cat button{border-radius:0;font-family:inherit}
   <h2 id="title">Choose something to spot</h2>
   <p class="status" id="status">Type in both boxes and choose from the suggestions, or try one of the examples.</p>
   <div class="grid" id="grid"></div>
-  <footer>Data and photos from <a href="https://www.inaturalist.org">iNaturalist</a>; each photo is credited to its photographer under its own licence. Click the left or right half of a photo to step through it.<div class="looks" id="looks">Look: <a href="?look=field">Field guide</a><a href="?look=swiss">Swiss</a><a href="?look=cat">Catalogue</a></div></footer>
+  <footer>Data and photos from <a href="https://www.inaturalist.org">iNaturalist</a>; each photo is credited to its photographer under its own licence. Click the left or right half of a photo to step through it.</footer>
 </main>
 <script>
 {
@@ -196,7 +196,7 @@ document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('clic
   catch(e){$('status').textContent='Could not reach iNaturalist. Check your connection and try again.'}
 }));
 
-const look=(new URLSearchParams(location.search).get('look')||'field');
+const look=(new URLSearchParams(location.search).get('look')||'swiss');
 if(look==='swiss'||look==='cat')document.body.classList.add(look);
 document.querySelectorAll('#looks a').forEach(a=>{if(a.getAttribute('href')==='?look='+look)a.setAttribute('aria-current','true');a.href=a.getAttribute('href')+location.hash});
 (async()=>{
