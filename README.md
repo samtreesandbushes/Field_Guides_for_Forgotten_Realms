@@ -8,6 +8,17 @@ Pick a group of living things and a place, and this page makes a spotter's guide
 
 A guide can be shared as a link: the group and place are saved in the address, for example `#taxon=47822&place=238339`.
 
+## Editions
+
+Each edition is a guide for one place, styled for it, with buttons for groups of living things instead of the search boxes:
+
+- [Rote Wand](https://samtreesandbushes.github.io/spotters-guide/rote-wand/), Zug (Austria)
+- [St. Gerold](https://samtreesandbushes.github.io/spotters-guide/st-gerold/), Großes Walsertal
+- [Biosphere Reserve Großes Walsertal](https://samtreesandbushes.github.io/spotters-guide/grosses-walsertal/), Vorarlberg
+- [Arctic Hideaway](https://samtreesandbushes.github.io/spotters-guide/arctic-hideaway/), Fleinvær (Norway)
+
+Each one is a file in `editions/`: the place (an iNaturalist place, or an area around a point), its groups, and its look. Add `?design=1` to an edition's address to open the design panel: typeface, title size, colours, photo shape, layout and logo change live, and **Download style file** saves a new version of that file to put back in `editions/`.
+
 ## How it works
 
 One HTML file, no build step and no API key. It asks the iNaturalist API for the top 12 species in a group and place (`observations/species_counts`), then for research-grade observations of each with openly licensed photos, preferring ones from that place. Each photo shows its photographer's credit and licence as iNaturalist gives it.
