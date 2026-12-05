@@ -402,7 +402,7 @@ function openDesign(){
   $('d-save').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(ED,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ED.slug+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
   $('d-pub').addEventListener('click',async()=>{
     const tok=$('d-token').value.trim(),msg=$('d-pubmsg');if(!tok){msg.textContent='Paste a GitHub key first.';return}
-    const url='https://api.github.com/repos/samtreesandbushes/spotters-guide/contents/editions/'+ED.slug+'.json';
+    const url='https://api.github.com/repos/samtreesandbushes/Field_Guides_for_Forgotten_Realms/contents/editions/'+ED.slug+'.json';
     const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
     msg.textContent='Publishing…';
     try{
